@@ -1,0 +1,184 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[      7416,        176]
+NotebookOptionsPosition[      6683,        154]
+NotebookOutlinePosition[      7149,        173]
+CellTagsIndexPosition[      7106,        170]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[""], "Input",ExpressionUUID->"845594f2-6b17-9b4e-8845-47ccd938e97d"],
+
+Cell[BoxData[""], "Input",ExpressionUUID->"fd6d43df-0678-b744-8181-96601f66cbe9"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", "\n", " ", 
+  RowBox[{
+   RowBox[{"StreamPlot3D", "[", "\n", "  ", 
+    RowBox[{
+     RowBox[{"{", "\n", "   ", 
+      RowBox[{
+       RowBox[{"h", " ", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"S", " ", "d"}], " ", "-", " ", "z"}], ")"}]}], ",", "\n", 
+       "   ", 
+       RowBox[{"z", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"R", " ", "h"}], " ", "-", " ", 
+          RowBox[{"Q", " ", "d"}]}], ")"}]}], ",", "\n", "   ", 
+       RowBox[{"d", " ", 
+        RowBox[{"(", 
+         RowBox[{"h", " ", "-", " ", "1"}], ")"}]}]}], "\n", "   ", "}"}], ",",
+      "\n", "  ", "\n", "  ", 
+     RowBox[{"{", 
+      RowBox[{"h", ",", " ", "0", ",", " ", "1"}], "}"}], ",", "\n", "  ", 
+     RowBox[{"{", 
+      RowBox[{"z", ",", " ", "0", ",", " ", "1"}], "}"}], ",", "\n", "  ", 
+     RowBox[{"{", 
+      RowBox[{"d", ",", " ", "0", ",", " ", "1"}], "}"}], ",", "\n", "  ", 
+     "\n", "  ", 
+     RowBox[{"StreamPoints", " ", "->", " ", "50"}], ",", "\n", "  ", 
+     RowBox[{"StreamStyle", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{"Thick", ",", " ", "Blue", ",", " ", 
+        RowBox[{"Opacity", "[", "0.7", "]"}]}], "}"}]}], ",", "\n", "  ", 
+     RowBox[{"AxesLabel", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{"\"\<h\>\"", ",", " ", "\"\<z\>\"", ",", " ", "\"\<d\>\""}], 
+       "}"}]}], ",", "\n", "  ", 
+     RowBox[{"BoxRatios", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{"1", ",", " ", "1", ",", " ", "1"}], "}"}]}], ",", "\n", "  ", 
+     RowBox[{"ImageSize", " ", "->", " ", "Large"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"StreamMarkers", "->", "\"\<Arrow\>\""}]}], "]"}], ",", "\n", 
+   " ", "\n", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"S", ",", " ", "5"}], "}"}], ",", " ", 
+     RowBox[{"-", "10"}], ",", " ", "10", ",", " ", 
+     RowBox[{"Appearance", " ", "->", " ", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   "\n", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"R", ",", " ", "0.6"}], "}"}], ",", " ", 
+     RowBox[{"-", "10"}], ",", " ", "10", ",", " ", 
+     RowBox[{"Appearance", " ", "->", " ", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   "\n", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"Q", ",", " ", "0.4"}], "}"}], ",", " ", 
+     RowBox[{"-", "10"}], ",", " ", "50", ",", " ", 
+     RowBox[{"Appearance", " ", "->", " ", "\"\<Labeled\>\""}]}], "}"}]}], 
+  "\n", " ", "]"}]], "Input",
+ CellChangeTimes->{{3.974017260344364*^9, 3.974017260344364*^9}, {
+  3.974017321146641*^9, 3.974017372997944*^9}, {3.9740174124855404`*^9, 
+  3.9740174861035004`*^9}, {3.9740175814882584`*^9, 3.9740175842467575`*^9}, {
+  3.9740179258414307`*^9, 3.974017934304577*^9}, {3.9740180397953873`*^9, 
+  3.974018082044508*^9}, {3.9740181432461033`*^9, 3.974018154665821*^9}, {
+  3.9740206488218136`*^9, 3.974020692074339*^9}, {3.974020738899887*^9, 
+  3.9740207475537586`*^9}},
+ CellLabel->"In[4]:=",ExpressionUUID->"af18cf29-59dd-a745-a8bf-ca5f4047368a"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`Q$$ = 
+    13.200000000000003`, $CellContext`R$$ = 3.75, $CellContext`S$$ = 
+    0.5500000000000007, Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"\:65e0\:6807\:9898\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`S$$], 5}, -10, 10, ControlType -> Manipulator}, {{
+       Hold[$CellContext`R$$], 0.6}, -10, 10, ControlType -> Manipulator}, {{
+       Hold[$CellContext`Q$$], 0.4}, -10, 50, ControlType -> Manipulator}}, 
+    Typeset`size$$ = {460.8, {251.17231907451225`, 255.7578657813154}}, 
+    Typeset`update$$ = 0, Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`Q$$ = 0.4, $CellContext`R$$ = 
+        0.6, $CellContext`S$$ = 5}, "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      StreamPlot3D[{$CellContext`h ($CellContext`S$$ $CellContext`d - \
+$CellContext`z), $CellContext`z ($CellContext`R$$ $CellContext`h - \
+$CellContext`Q$$ $CellContext`d), $CellContext`d ($CellContext`h - 
+          1)}, {$CellContext`h, 0, 1}, {$CellContext`z, 0, 
+         1}, {$CellContext`d, 0, 1}, StreamPoints -> 50, 
+        StreamStyle -> {Thick, Blue, 
+          Opacity[0.7]}, AxesLabel -> {"h", "z", "d"}, BoxRatios -> {1, 1, 1},
+         ImageSize -> Large, StreamMarkers -> "Arrow"], 
+      "Specifications" :> {{{$CellContext`S$$, 5}, -10, 10, Appearance -> 
+         "Labeled"}, {{$CellContext`R$$, 0.6}, -10, 10, Appearance -> 
+         "Labeled"}, {{$CellContext`Q$$, 0.4}, -10, 50, Appearance -> 
+         "Labeled"}}, "Options" :> {}, "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      495.18000000000006`, {307.69099094951224`, 312.2765376563154}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.974017262725092*^9, 3.9740174879502296`*^9, 
+  3.974017585656639*^9, 3.974018048885927*^9, 3.9740180830053234`*^9, 
+  3.9740181562958527`*^9},
+ CellLabel->"Out[4]=",ExpressionUUID->"caba08a9-e273-7e43-827a-e34f31d84943"]
+}, Open  ]]
+},
+WindowSize->{1280, 732},
+WindowMargins->{{-5.5, Automatic}, {Automatic, -5.5}},
+LightDark->"Light",
+Magnification:>0.8 Inherited,
+FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (2025\:5e747\:67088\
+\:65e5)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"66e35045-0f05-7a45-87b7-52a70957d9a6"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 81, 0, 22, "Input",ExpressionUUID->"845594f2-6b17-9b4e-8845-47ccd938e97d"],
+Cell[638, 22, 81, 0, 22, "Input",ExpressionUUID->"fd6d43df-0678-b744-8181-96601f66cbe9"],
+Cell[CellGroupData[{
+Cell[744, 26, 3045, 72, 357, "Input",ExpressionUUID->"af18cf29-59dd-a745-a8bf-ca5f4047368a"],
+Cell[3792, 100, 2875, 51, 633, "Output",ExpressionUUID->"caba08a9-e273-7e43-827a-e34f31d84943"]
+}, Open  ]]
+}
+]
+*)
+

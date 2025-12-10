@@ -1,0 +1,602 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     26615,        594]
+NotebookOptionsPosition[     25787,        571]
+NotebookOutlinePosition[     26199,        588]
+CellTagsIndexPosition[     26156,        585]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Clear", "[", "\"\<Global`*\>\"", "]"}], "\n", 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"sol", "=", 
+     RowBox[{"NDSolve", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{"h", "'"}], "[", "t", "]"}], "==", 
+          RowBox[{
+           RowBox[{"alpha", "*", 
+            RowBox[{"d", "[", "t", "]"}]}], "-", 
+           RowBox[{"beta", "*", 
+            RowBox[{"z", "[", "t", "]"}]}]}]}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"z", "'"}], "[", "t", "]"}], "==", 
+          RowBox[{
+           RowBox[{"gamma", "*", 
+            RowBox[{"h", "[", "t", "]"}]}], "-", 
+           RowBox[{"delta", "*", 
+            RowBox[{"d", "[", "t", "]"}], "*", 
+            RowBox[{"z", "[", "t", "]"}]}]}]}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"d", "'"}], "[", "t", "]"}], "==", 
+          RowBox[{
+           RowBox[{"eta", "*", 
+            RowBox[{"h", "[", "t", "]"}], "*", 
+            RowBox[{"d", "[", "t", "]"}]}], "-", 
+           RowBox[{"lam", "*", 
+            RowBox[{"d", "[", "t", "]"}]}]}]}], ",", 
+         RowBox[{
+          RowBox[{"h", "[", "0", "]"}], "==", "1"}], ",", 
+         RowBox[{
+          RowBox[{"z", "[", "0", "]"}], "==", "0.1"}], ",", 
+         RowBox[{
+          RowBox[{"d", "[", "0", "]"}], "==", "0.5"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"h", ",", "z", ",", "d"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"t", ",", "0", ",", "50"}], "}"}]}], " ", "]"}]}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"(*", 
+     RowBox[{"2.", " ", "\:7ed8\:56fe\:90e8\:5206"}], "*)"}], 
+    RowBox[{"Plot", "[", 
+     RowBox[{
+      RowBox[{"Evaluate", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"h", "[", "t", "]"}], ",", 
+          RowBox[{"z", "[", "t", "]"}], ",", 
+          RowBox[{"d", "[", "t", "]"}]}], "}"}], "/.", " ", 
+        RowBox[{"First", "[", "sol", "]"}]}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"t", ",", "0", ",", "50"}], "}"}], ",", 
+      RowBox[{"PlotStyle", "->", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Directive", "[", 
+          RowBox[{"Blue", ",", 
+           RowBox[{"Thickness", "[", "0.008", "]"}]}], "]"}], ",", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Red", ",", 
+           RowBox[{"Thickness", "[", "0.008", "]"}]}], "]"}], ",", 
+         RowBox[{"Directive", "[", 
+          RowBox[{
+           RowBox[{"Darker", "[", "Green", "]"}], ",", "Dashed", ",", 
+           RowBox[{"Thickness", "[", "0.008", "]"}]}], "]"}]}], " ", "}"}]}], 
+      ",", 
+      RowBox[{"PlotRange", "->", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", "3"}], "}"}]}], ",", 
+      RowBox[{"Frame", "->", "True"}], ",", 
+      RowBox[{"FrameLabel", "->", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<Time (t)\>\"", ",", "12", ",", "Bold"}], "]"}], ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<Population / Level\>\"", ",", "12", ",", "Bold"}], 
+          "]"}]}], "}"}]}], ",", 
+      RowBox[{"PlotLabel", "->", 
+       RowBox[{"Style", "[", 
+        RowBox[{"\"\<Zombie Apocalypse Dynamics: Interactive Model\>\"", ",", 
+         "16", ",", "Bold"}], "]"}]}], ",", 
+      RowBox[{"PlotLegends", "->", 
+       RowBox[{"Placed", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          
+          RowBox[{"\"\<Humans (H)\>\"", ",", "\"\<Zombies (Z)\>\"", 
+           ",", "\"\<Defense (D)\>\""}], "}"}], ",", "Top"}], "]"}]}], ",", 
+      RowBox[{"GridLines", "->", "Automatic"}], ",", 
+      RowBox[{"ImageSize", "->", "500"}], ",", 
+      RowBox[{"AspectRatio", "->", "0.6"}]}], "]"}]}], ",", 
+   RowBox[{"Style", "[", 
+    RowBox[{"\"\<Survival Parameters\>\"", ",", "Bold", ",", "12"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"alpha", ",", "0.3", ",", "\"\<Alpha (Survival Rate)\>\""}], 
+      "}"}], ",", "0", ",", "1", ",", "0.01", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}], ",", 
+     RowBox[{"BaseStyle", "->", "Blue"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"eta", ",", "0.1", ",", "\"\<Eta (Build Investment)\>\""}], 
+      "}"}], ",", "0", ",", "0.5", ",", "0.01", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}], ",", 
+     RowBox[{"BaseStyle", "->", 
+      RowBox[{"Darker", "[", "Green", "]"}]}]}], "}"}], ",", "Delimiter", ",", 
+   RowBox[{"(*", "\:5206\:9694\:7b26", "*)"}], 
+   RowBox[{"Style", "[", 
+    RowBox[{"\"\<Threat Parameters\>\"", ",", "Bold", ",", "12"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"beta", ",", "0.1", ",", "\"\<Beta (Zombie Lethality)\>\""}], 
+      "}"}], ",", "0", ",", "1", ",", "0.01", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}], ",", 
+     RowBox[{"BaseStyle", "->", "Red"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"gamma", ",", "0.2", ",", "\"\<Gamma (Infection Rate)\>\""}], 
+      "}"}], ",", "0", ",", "1", ",", "0.01", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}], ",", 
+     RowBox[{"BaseStyle", "->", "Red"}]}], "}"}], ",", "Delimiter", ",", 
+   RowBox[{"Style", "[", 
+    RowBox[{"\"\<Combat Efficiency\>\"", ",", "Bold", ",", "12"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+      "delta", ",", "0.2", ",", "\"\<Delta (Defense Efficiency)\>\""}], "}"}],
+      ",", "0", ",", "1", ",", "0.01", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"lam", ",", "0.1", ",", "\"\<Lambda (Decay Rate)\>\""}], "}"}], 
+     ",", "0", ",", "0.5", ",", "0.01", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"(*", 
+    RowBox[{
+    "\:5e03\:5c40\:63a7\:5236", "\:ff1a", 
+     "\:5c06\:6ed1\:5757\:653e\:5728\:5de6\:4fa7"}], "*)"}], 
+   RowBox[{"ControlPlacement", "->", "Left"}], ",", 
+   RowBox[{"TrackedSymbols", ":>", 
+    RowBox[{"{", 
+     RowBox[{
+     "alpha", ",", "beta", ",", "gamma", ",", "delta", ",", "eta", ",", 
+      "lam"}], "}"}]}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.974013165283533*^9, 3.974013165283533*^9}, {
+  3.974284325534445*^9, 3.9742843727902317`*^9}},
+ CellLabel->"In[3]:=",ExpressionUUID->"10fa8ad2-211d-de45-8b83-ee87ac31c228"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`alpha$$ = 0.3, $CellContext`beta$$ = 
+    0.1, $CellContext`delta$$ = 0.2, $CellContext`eta$$ = 
+    0.1, $CellContext`gamma$$ = 0.2, $CellContext`lam$$ = 0.1, 
+    Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"\:65e0\:6807\:9898\"", Typeset`specs$$ = {{
+      Hold[
+       Style["Survival Parameters", Bold, 12]], 
+      Manipulate`Dump`ThisIsNotAControl, ControlType -> None}, {{
+       Hold[$CellContext`alpha$$], 0.3, "Alpha (Survival Rate)"}, 0, 1, 0.01, 
+      ControlType -> Manipulator}, {{
+       Hold[$CellContext`eta$$], 0.1, "Eta (Build Investment)"}, 0, 0.5, 0.01,
+       ControlType -> Manipulator}, {
+      Hold[
+       Style["Threat Parameters", Bold, 12]], 
+      Manipulate`Dump`ThisIsNotAControl, ControlType -> None}, {{
+       Hold[$CellContext`beta$$], 0.1, "Beta (Zombie Lethality)"}, 0, 1, 0.01,
+       ControlType -> Manipulator}, {{
+       Hold[$CellContext`gamma$$], 0.2, "Gamma (Infection Rate)"}, 0, 1, 0.01,
+       ControlType -> Manipulator}, {
+      Hold[
+       Style["Combat Efficiency", Bold, 12]], 
+      Manipulate`Dump`ThisIsNotAControl, ControlType -> None}, {{
+       Hold[$CellContext`delta$$], 0.2, "Delta (Defense Efficiency)"}, 0, 1, 
+      0.01, ControlType -> Manipulator}, {{
+       Hold[$CellContext`lam$$], 0.1, "Lambda (Decay Rate)"}, 0, 0.5, 0.01, 
+      ControlType -> Manipulator}}, Typeset`size$$ = {
+    500., {164.811279296875, 200.64677734374993`}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`alpha$$ = 0.3, $CellContext`beta$$ = 
+        0.1, $CellContext`delta$$ = 0.2, $CellContext`eta$$ = 
+        0.1, $CellContext`gamma$$ = 0.2, $CellContext`lam$$ = 0.1}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, 
+      "Body" :> ($CellContext`sol = 
+        NDSolve[{
+          Derivative[
+            1][$CellContext`h][$CellContext`t] == $CellContext`alpha$$ \
+$CellContext`d[$CellContext`t] - $CellContext`beta$$ \
+$CellContext`z[$CellContext`t], 
+           Derivative[
+            1][$CellContext`z][$CellContext`t] == $CellContext`gamma$$ \
+$CellContext`h[$CellContext`t] - $CellContext`delta$$ \
+$CellContext`d[$CellContext`t] $CellContext`z[$CellContext`t], 
+           Derivative[
+            1][$CellContext`d][$CellContext`t] == $CellContext`eta$$ \
+$CellContext`h[$CellContext`t] $CellContext`d[$CellContext`t] - \
+$CellContext`lam$$ $CellContext`d[$CellContext`t], $CellContext`h[0] == 
+           1, $CellContext`z[0] == 0.1, $CellContext`d[0] == 
+           0.5}, {$CellContext`h, $CellContext`z, $CellContext`d}, \
+{$CellContext`t, 0, 50}]; Plot[
+         Evaluate[
+          ReplaceAll[{
+            $CellContext`h[$CellContext`t], 
+            $CellContext`z[$CellContext`t], 
+            $CellContext`d[$CellContext`t]}, 
+           First[$CellContext`sol]]], {$CellContext`t, 0, 50}, PlotStyle -> {
+           Directive[Blue, 
+            Thickness[0.008]], 
+           Directive[Red, 
+            Thickness[0.008]], 
+           Directive[
+            Darker[Green], Dashed, 
+            Thickness[0.008]]}, PlotRange -> {0, 3}, Frame -> True, 
+         FrameLabel -> {
+           Style["Time (t)", 12, Bold], 
+           Style["Population / Level", 12, Bold]}, PlotLabel -> 
+         Style["Zombie Apocalypse Dynamics: Interactive Model", 16, Bold], 
+         PlotLegends -> 
+         Placed[{"Humans (H)", "Zombies (Z)", "Defense (D)"}, Top], GridLines -> 
+         Automatic, ImageSize -> 500, AspectRatio -> 0.6]), "Specifications" :> {
+        Style[
+        "Survival Parameters", Bold, 
+         12], {{$CellContext`alpha$$, 0.3, "Alpha (Survival Rate)"}, 0, 1, 
+         0.01, Appearance -> "Labeled", BaseStyle -> 
+         RGBColor[0, 0, 1]}, {{$CellContext`eta$$, 0.1, 
+          "Eta (Build Investment)"}, 0, 0.5, 0.01, Appearance -> "Labeled", 
+         BaseStyle -> RGBColor[0, 
+           Rational[2, 3], 0]}, Delimiter, 
+        Style[
+        "Threat Parameters", Bold, 
+         12], {{$CellContext`beta$$, 0.1, "Beta (Zombie Lethality)"}, 0, 1, 
+         0.01, Appearance -> "Labeled", BaseStyle -> 
+         RGBColor[1, 0, 0]}, {{$CellContext`gamma$$, 0.2, 
+          "Gamma (Infection Rate)"}, 0, 1, 0.01, Appearance -> "Labeled", 
+         BaseStyle -> RGBColor[1, 0, 0]}, Delimiter, 
+        Style[
+        "Combat Efficiency", Bold, 
+         12], {{$CellContext`delta$$, 0.2, "Delta (Defense Efficiency)"}, 0, 
+         1, 0.01, Appearance -> 
+         "Labeled"}, {{$CellContext`lam$$, 0.1, "Lambda (Decay Rate)"}, 0, 
+         0.5, 0.01, Appearance -> "Labeled"}}, 
+      "Options" :> {
+       ControlPlacement -> Left, 
+        TrackedSymbols :> {$CellContext`alpha$$, $CellContext`beta$$, \
+$CellContext`gamma$$, $CellContext`delta$$, $CellContext`eta$$, \
+$CellContext`lam$$}}, "DefaultOptions" :> {}],
+     ImageSizeCache->{898.0749609375, {206.8239013671875, 212.5558349609375}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.9742843777642345`*^9},
+ CellLabel->"Out[4]=",ExpressionUUID->"e9990810-693c-9947-b56b-004383ce9880"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "NDSolve", "ndsz", 
+   "\"\:5728 \\!\\(\\*RowBox[{\\\"t\\\"}]\\) == \
+\\!\\(\\*RowBox[{\\\"24.425429507388912`\\\"}]\\) \:5904\:ff0c\:6b65\:957f\
+\:5b9e\:9645\:4e0a\:4e3a\:96f6\:ff1b\:53ef\:80fd\:5b58\:5728\:5947\:70b9\:6216\
+\:8005\:521a\:6027\:7cfb\:7edf.\"", 2, 5, 4, 19402665090561231162, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{3.974284378155117*^9},
+ CellLabel->"",ExpressionUUID->"0bb9ae5c-5bfa-8f4c-8aeb-1555675930c3"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`alpha$$ = 0.65, $CellContext`beta$$ = 
+    0.47000000000000003`, $CellContext`delta$$ = 0.42, $CellContext`eta$$ = 
+    0.2, $CellContext`gamma$$ = 0.29, $CellContext`lam$$ = 0.22, 
+    Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"\:65e0\:6807\:9898\"", Typeset`specs$$ = {{
+      Hold[
+       Style["Survival Parameters", Bold, 12]], 
+      Manipulate`Dump`ThisIsNotAControl, ControlType -> None}, {{
+       Hold[$CellContext`alpha$$], 0.3, "Alpha (Survival Rate)"}, 0, 1, 0.01, 
+      ControlType -> Manipulator}, {{
+       Hold[$CellContext`eta$$], 0.1, "Eta (Build Investment)"}, 0, 0.5, 0.01,
+       ControlType -> Manipulator}, {
+      Hold[
+       Style["Threat Parameters", Bold, 12]], 
+      Manipulate`Dump`ThisIsNotAControl, ControlType -> None}, {{
+       Hold[$CellContext`beta$$], 0.1, "Beta (Zombie Lethality)"}, 0, 1, 0.01,
+       ControlType -> Manipulator}, {{
+       Hold[$CellContext`gamma$$], 0.2, "Gamma (Infection Rate)"}, 0, 1, 0.01,
+       ControlType -> Manipulator}, {
+      Hold[
+       Style["Combat Efficiency", Bold, 12]], 
+      Manipulate`Dump`ThisIsNotAControl, ControlType -> None}, {{
+       Hold[$CellContext`delta$$], 0.2, "Delta (Defense Efficiency)"}, 0, 1, 
+      0.01, ControlType -> Manipulator}, {{
+       Hold[$CellContext`lam$$], 0.1, "Lambda (Decay Rate)"}, 0, 0.5, 0.01, 
+      ControlType -> Manipulator}}, Typeset`size$$ = {
+    500., {164.811279296875, 200.64677734374993`}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`alpha$$ = 0.3, $CellContext`beta$$ = 
+        0.1, $CellContext`delta$$ = 0.2, $CellContext`eta$$ = 
+        0.1, $CellContext`gamma$$ = 0.2, $CellContext`lam$$ = 0.1}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, 
+      "Body" :> ($CellContext`sol = 
+        NDSolve[{
+          Derivative[
+            1][$CellContext`h][$CellContext`t] == $CellContext`alpha$$ \
+$CellContext`d[$CellContext`t] - $CellContext`beta$$ \
+$CellContext`z[$CellContext`t], 
+           Derivative[
+            1][$CellContext`z][$CellContext`t] == $CellContext`gamma$$ \
+$CellContext`h[$CellContext`t] - $CellContext`delta$$ \
+$CellContext`d[$CellContext`t] $CellContext`z[$CellContext`t], 
+           Derivative[
+            1][$CellContext`d][$CellContext`t] == $CellContext`eta$$ \
+$CellContext`h[$CellContext`t] $CellContext`d[$CellContext`t] - \
+$CellContext`lam$$ $CellContext`d[$CellContext`t], $CellContext`h[0] == 
+           1, $CellContext`z[0] == 0.1, $CellContext`d[0] == 
+           0.5}, {$CellContext`h, $CellContext`z, $CellContext`d}, \
+{$CellContext`t, 0, 50}]; Plot[
+         Evaluate[
+          ReplaceAll[{
+            $CellContext`h[$CellContext`t], 
+            $CellContext`z[$CellContext`t], 
+            $CellContext`d[$CellContext`t]}, 
+           First[$CellContext`sol]]], {$CellContext`t, 0, 50}, PlotStyle -> {
+           Directive[Blue, 
+            Thickness[0.008]], 
+           Directive[Red, 
+            Thickness[0.008]], 
+           Directive[
+            Darker[Green], Dashed, 
+            Thickness[0.008]]}, PlotRange -> {0, 3}, Frame -> True, 
+         FrameLabel -> {
+           Style["Time (t)", 12, Bold], 
+           Style["Population / Level", 12, Bold]}, PlotLabel -> 
+         Style["Zombie Apocalypse Dynamics: Interactive Model", 16, Bold], 
+         PlotLegends -> 
+         Placed[{"Humans (H)", "Zombies (Z)", "Defense (D)"}, Top], GridLines -> 
+         Automatic, ImageSize -> 500, AspectRatio -> 0.6]), "Specifications" :> {
+        Style[
+        "Survival Parameters", Bold, 
+         12], {{$CellContext`alpha$$, 0.3, "Alpha (Survival Rate)"}, 0, 1, 
+         0.01, Appearance -> "Labeled", BaseStyle -> 
+         RGBColor[0, 0, 1]}, {{$CellContext`eta$$, 0.1, 
+          "Eta (Build Investment)"}, 0, 0.5, 0.01, Appearance -> "Labeled", 
+         BaseStyle -> RGBColor[0, 
+           Rational[2, 3], 0]}, Delimiter, 
+        Style[
+        "Threat Parameters", Bold, 
+         12], {{$CellContext`beta$$, 0.1, "Beta (Zombie Lethality)"}, 0, 1, 
+         0.01, Appearance -> "Labeled", BaseStyle -> 
+         RGBColor[1, 0, 0]}, {{$CellContext`gamma$$, 0.2, 
+          "Gamma (Infection Rate)"}, 0, 1, 0.01, Appearance -> "Labeled", 
+         BaseStyle -> RGBColor[1, 0, 0]}, Delimiter, 
+        Style[
+        "Combat Efficiency", Bold, 
+         12], {{$CellContext`delta$$, 0.2, "Delta (Defense Efficiency)"}, 0, 
+         1, 0.01, Appearance -> 
+         "Labeled"}, {{$CellContext`lam$$, 0.1, "Lambda (Decay Rate)"}, 0, 
+         0.5, 0.01, Appearance -> "Labeled"}}, 
+      "Options" :> {
+       ControlPlacement -> Left, 
+        TrackedSymbols :> {$CellContext`alpha$$, $CellContext`beta$$, \
+$CellContext`gamma$$, $CellContext`delta$$, $CellContext`eta$$, \
+$CellContext`lam$$}}, "DefaultOptions" :> {}],
+     ImageSizeCache->{898.0749609375, {206.8239013671875, 212.5558349609375}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Input",
+ CellChangeTimes->{3.974283551373438*^9},
+ CellLabel->"In[1]:=",ExpressionUUID->"de48eb79-ea7c-6844-948a-341a9c778b0a"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`alpha$$ = 0.65, $CellContext`beta$$ = 
+    0.47000000000000003`, $CellContext`delta$$ = 0.42, $CellContext`eta$$ = 
+    0.2, $CellContext`gamma$$ = 0.29, $CellContext`lam$$ = 0.22, 
+    Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"\:65e0\:6807\:9898\"", Typeset`specs$$ = {{
+      Hold[
+       Style["Survival Parameters", Bold, 12]], 
+      Manipulate`Dump`ThisIsNotAControl, ControlType -> None}, {{
+       Hold[$CellContext`alpha$$], 0.65, "Alpha (Survival Rate)"}, 0, 1, 0.01,
+       ControlType -> Manipulator}, {{
+       Hold[$CellContext`eta$$], 0.2, "Eta (Build Investment)"}, 0, 0.5, 0.01,
+       ControlType -> Manipulator}, {
+      Hold[
+       Style["Threat Parameters", Bold, 12]], 
+      Manipulate`Dump`ThisIsNotAControl, ControlType -> None}, {{
+       Hold[$CellContext`beta$$], 0.47000000000000003`, 
+       "Beta (Zombie Lethality)"}, 0, 1, 0.01, ControlType -> Manipulator}, {{
+       Hold[$CellContext`gamma$$], 0.29, "Gamma (Infection Rate)"}, 0, 1, 
+      0.01, ControlType -> Manipulator}, {
+      Hold[
+       Style["Combat Efficiency", Bold, 12]], 
+      Manipulate`Dump`ThisIsNotAControl, ControlType -> None}, {{
+       Hold[$CellContext`delta$$], 0.42, "Delta (Defense Efficiency)"}, 0, 1, 
+      0.01, ControlType -> Manipulator}, {{
+       Hold[$CellContext`lam$$], 0.22, "Lambda (Decay Rate)"}, 0, 0.5, 0.01, 
+      ControlType -> Manipulator}}, Typeset`size$$ = {
+    500., {164.811279296875, 200.64677734374993`}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`alpha$$ = 0.65, $CellContext`beta$$ = 
+        0.47000000000000003`, $CellContext`delta$$ = 0.42, $CellContext`eta$$ = 
+        0.2, $CellContext`gamma$$ = 0.29, $CellContext`lam$$ = 0.22}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, 
+      "Body" :> ($CellContext`sol = 
+        NDSolve[{
+          Derivative[
+            1][$CellContext`h][$CellContext`t] == $CellContext`alpha$$ \
+$CellContext`d[$CellContext`t] - $CellContext`beta$$ \
+$CellContext`z[$CellContext`t], 
+           Derivative[
+            1][$CellContext`z][$CellContext`t] == $CellContext`gamma$$ \
+$CellContext`h[$CellContext`t] - $CellContext`delta$$ \
+$CellContext`d[$CellContext`t] $CellContext`z[$CellContext`t], 
+           Derivative[
+            1][$CellContext`d][$CellContext`t] == $CellContext`eta$$ \
+$CellContext`h[$CellContext`t] $CellContext`d[$CellContext`t] - \
+$CellContext`lam$$ $CellContext`d[$CellContext`t], $CellContext`h[0] == 
+           1, $CellContext`z[0] == 0.1, $CellContext`d[0] == 
+           0.5}, {$CellContext`h, $CellContext`z, $CellContext`d}, \
+{$CellContext`t, 0, 50}]; Plot[
+         Evaluate[
+          ReplaceAll[{
+            $CellContext`h[$CellContext`t], 
+            $CellContext`z[$CellContext`t], 
+            $CellContext`d[$CellContext`t]}, 
+           First[$CellContext`sol]]], {$CellContext`t, 0, 50}, PlotStyle -> {
+           Directive[Blue, 
+            Thickness[0.008]], 
+           Directive[Red, 
+            Thickness[0.008]], 
+           Directive[
+            Darker[Green], Dashed, 
+            Thickness[0.008]]}, PlotRange -> {0, 3}, Frame -> True, 
+         FrameLabel -> {
+           Style["Time (t)", 12, Bold], 
+           Style["Population / Level", 12, Bold]}, PlotLabel -> 
+         Style["Zombie Apocalypse Dynamics: Interactive Model", 16, Bold], 
+         PlotLegends -> 
+         Placed[{"Humans (H)", "Zombies (Z)", "Defense (D)"}, Top], GridLines -> 
+         Automatic, ImageSize -> 500, AspectRatio -> 0.6]), "Specifications" :> {
+        Style[
+        "Survival Parameters", Bold, 
+         12], {{$CellContext`alpha$$, 0.65, "Alpha (Survival Rate)"}, 0, 1, 
+         0.01, Appearance -> "Labeled", BaseStyle -> 
+         RGBColor[0, 0, 1]}, {{$CellContext`eta$$, 0.2, 
+          "Eta (Build Investment)"}, 0, 0.5, 0.01, Appearance -> "Labeled", 
+         BaseStyle -> RGBColor[0, 
+           Rational[2, 3], 0]}, Delimiter, 
+        Style[
+        "Threat Parameters", Bold, 
+         12], {{$CellContext`beta$$, 0.47000000000000003`, 
+          "Beta (Zombie Lethality)"}, 0, 1, 0.01, Appearance -> "Labeled", 
+         BaseStyle -> 
+         RGBColor[1, 0, 0]}, {{$CellContext`gamma$$, 0.29, 
+          "Gamma (Infection Rate)"}, 0, 1, 0.01, Appearance -> "Labeled", 
+         BaseStyle -> RGBColor[1, 0, 0]}, Delimiter, 
+        Style[
+        "Combat Efficiency", Bold, 
+         12], {{$CellContext`delta$$, 0.42, "Delta (Defense Efficiency)"}, 0, 
+         1, 0.01, Appearance -> 
+         "Labeled"}, {{$CellContext`lam$$, 0.22, "Lambda (Decay Rate)"}, 0, 
+         0.5, 0.01, Appearance -> "Labeled"}}, 
+      "Options" :> {
+       ControlPlacement -> Left, 
+        TrackedSymbols :> {$CellContext`alpha$$, $CellContext`beta$$, \
+$CellContext`gamma$$, $CellContext`delta$$, $CellContext`eta$$, \
+$CellContext`lam$$}}, "DefaultOptions" :> {}],
+     ImageSizeCache->{898.0749609375, {206.8239013671875, 212.5558349609375}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.97428355173995*^9},
+ CellLabel->"Out[1]=",ExpressionUUID->"b65c8941-2f38-1543-989a-2e010f85a3c4"]
+}, Open  ]]
+},
+WindowSize->{1269, 726.5},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (2025\:5e747\:67088\
+\:65e5)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"12c156ae-f1ad-a543-b2f4-787f59dc6979"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 6508, 164, 563, "Input",ExpressionUUID->"10fa8ad2-211d-de45-8b83-ee87ac31c228"],
+Cell[7087, 188, 6010, 120, 436, "Output",ExpressionUUID->"e9990810-693c-9947-b56b-004383ce9880"],
+Cell[13100, 310, 500, 10, 26, "Message",ExpressionUUID->"0bb9ae5c-5bfa-8f4c-8aeb-1555675930c3"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[13637, 325, 6028, 120, 432, "Input",ExpressionUUID->"de48eb79-ea7c-6844-948a-341a9c778b0a"],
+Cell[19668, 447, 6103, 121, 436, "Output",ExpressionUUID->"b65c8941-2f38-1543-989a-2e010f85a3c4"]
+}, Open  ]]
+}
+]
+*)
+

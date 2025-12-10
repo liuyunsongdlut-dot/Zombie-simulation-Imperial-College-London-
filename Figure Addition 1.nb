@@ -1,0 +1,647 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     25811,        639]
+NotebookOptionsPosition[     24738,        615]
+NotebookOutlinePosition[     25150,        632]
+CellTagsIndexPosition[     25107,        629]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[""], "Input",ExpressionUUID->"90f6a52c-6e9e-694f-b290-0f1103148553"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", "\:6e05\:9664\:53d8\:91cf", "*)"}], 
+  RowBox[{
+   RowBox[{"Clear", "[", "\"\<Global`*\>\"", "]"}], "\n", 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"J", "[", 
+      RowBox[{"s_", ",", "r_", ",", "q_"}], "]"}], ":=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"0", ",", 
+         RowBox[{"-", "1"}], ",", "s"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"s", "*", 
+            RowBox[{"r", "^", "2"}]}], ")"}], "/", "q"}], ",", "0", ",", 
+         RowBox[{
+          RowBox[{"-", "s"}], "*", "r"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"r", "/", "q"}], ",", "0", ",", "0"}], "}"}]}], "}"}]}], 
+    ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Sval", "=", "2.0"}], ";", 
+    RowBox[{"Rval", "=", "2.0"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"getRealParts", "[", "q_", "]"}], ":=", 
+     RowBox[{"Sort", "[", 
+      RowBox[{"Re", "[", 
+       RowBox[{"Eigenvalues", "[", 
+        RowBox[{"J", "[", 
+         RowBox[{"Sval", ",", "Rval", ",", "q"}], "]"}], "]"}], "]"}], 
+      "]"}]}], ";"}], "\n", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"Manipulate", "[", 
+    RowBox[{"(*", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}], "*)"}], 
+    RowBox[{"(*", "\:8ba1\:7b97\:90e8\:5206", "*)"}], 
+    RowBox[{"(*", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}], "*)"}], 
+    RowBox[{
+     RowBox[{
+      RowBox[{"fpH", "=", "1"}], ";", 
+      RowBox[{"fpD", "=", 
+       RowBox[{"Rval", "/", "currentQ"}]}], ";", 
+      RowBox[{"fpZ", "=", 
+       RowBox[{"Sval", "*", "fpD"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"(*", 
+       RowBox[{"\:5bfb\:627e\:4e34\:754c", " ", "Q", " ", "\:503c", " ", 
+        RowBox[{"(", "\:5206\:53c9\:70b9", ")"}]}], "*)"}], 
+      RowBox[{"qcritVal", "=", 
+       RowBox[{"q", "/.", " ", 
+        RowBox[{"FindRoot", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{"getRealParts", "[", "q", "]"}], "[", 
+            RowBox[{"[", "1", "]"}], "]"}], "==", 
+           RowBox[{
+            RowBox[{"getRealParts", "[", "q", "]"}], "[", 
+            RowBox[{"[", "2", "]"}], "]"}]}], ",", 
+          RowBox[{"{", 
+           RowBox[{"q", ",", "1.0"}], "}"}]}], "]"}]}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"(*", 
+       RowBox[{
+       "\:521d\:59cb\:6761\:4ef6", "\:ff1a", 
+        "\:4ece\:5e73\:8861\:70b9\:504f\:79fb\:4e00\:70b9\:70b9"}], "*)"}], 
+      RowBox[{"h0", "=", 
+       RowBox[{"fpH", "+", "0.05"}]}], ";", 
+      RowBox[{"z0", "=", "fpZ"}], ";", 
+      RowBox[{"d0", "=", "fpD"}], ";", "\[IndentingNewLine]", 
+      RowBox[{"(*", 
+       RowBox[{"\:89e3\:65b9\:7a0b", "\:ff1a", 
+        RowBox[{"\:589e\:52a0", 
+         RowBox[{
+         "\[OpenCurlyDoubleQuote]", "\:4fdd\:9669\:4e1d", 
+          "\[CloseCurlyDoubleQuote]"}]}], "\:ff0c", 
+        "\:5982\:679c\:6570\:503c\:592a\:5927\:76f4\:63a5\:505c\:6b62", "\:ff0c",
+         "\:9632\:6b62\:7206\:70b8"}], "*)"}], 
+      RowBox[{"sol", "=", 
+       RowBox[{"NDSolve", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{"h", "'"}], "[", "t", "]"}], "==", 
+            RowBox[{
+             RowBox[{"h", "[", "t", "]"}], "*", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"Sval", "*", 
+                RowBox[{"d", "[", "t", "]"}]}], "-", 
+               RowBox[{"z", "[", "t", "]"}]}], ")"}]}]}], ",", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"z", "'"}], "[", "t", "]"}], "==", 
+            RowBox[{
+             RowBox[{"z", "[", "t", "]"}], "*", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"Rval", "*", 
+                RowBox[{"h", "[", "t", "]"}]}], "-", 
+               RowBox[{"currentQ", "*", 
+                RowBox[{"d", "[", "t", "]"}]}]}], ")"}]}]}], ",", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"d", "'"}], "[", "t", "]"}], "==", 
+            RowBox[{
+             RowBox[{"d", "[", "t", "]"}], "*", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"h", "[", "t", "]"}], "-", "1"}], ")"}]}]}], ",", 
+           RowBox[{
+            RowBox[{"h", "[", "0", "]"}], "==", "h0"}], ",", 
+           RowBox[{
+            RowBox[{"z", "[", "0", "]"}], "==", "z0"}], ",", 
+           RowBox[{
+            RowBox[{"d", "[", "0", "]"}], "==", "d0"}], ",", 
+           RowBox[{"(*", 
+            RowBox[{
+             RowBox[{
+             "\:5f53\:4efb\:610f\:53d8\:91cf\:8d85\:8fc7", " ", "15", " ", 
+              "\:65f6\:505c\:6b62\:8ba1\:7b97"}], "\:ff0c", 
+             "\:4fdd\:8bc1\:753b\:56fe\:4e0d\:5d29"}], "*)"}], 
+           RowBox[{"WhenEvent", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{"Abs", "[", 
+                RowBox[{"h", "[", "t", "]"}], "]"}], ">", "15"}], "||", 
+              RowBox[{
+               RowBox[{"Abs", "[", 
+                RowBox[{"z", "[", "t", "]"}], "]"}], ">", "15"}], "||", 
+              RowBox[{
+               RowBox[{"Abs", "[", 
+                RowBox[{"d", "[", "t", "]"}], "]"}], ">", "15"}]}], 
+             ",", "\"\<StopIntegration\>\""}], "]"}]}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"h", ",", "z", ",", "d"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"t", ",", "0", ",", "100"}], "}"}]}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"(*", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}], "*)"}], 
+      RowBox[{"(*", "\:7ed8\:56fe\:90e8\:5206", "*)"}], 
+      RowBox[{"(*", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}], "*)"}], 
+      RowBox[{"Grid", "[", 
+       RowBox[{"{", 
+        RowBox[{"{", 
+         RowBox[{"(*", 
+          RowBox[{"\:5de6\:56fe", "\:ff1a", 
+           RowBox[{"\:5206\:53c9\:56fe", " ", 
+            RowBox[{"(", "\:8bc1\:660e\:4e0d\:7a33\:5b9a", ")"}]}]}], "*)"}], 
+         RowBox[{
+          RowBox[{"Show", "[", 
+           RowBox[{
+            RowBox[{"Plot", "[", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"getRealParts", "[", "q", "]"}], "[", 
+               RowBox[{"[", "3", "]"}], "]"}], ",", 
+              RowBox[{"{", 
+               RowBox[{"q", ",", "0.5", ",", "5"}], "}"}], ",", 
+              RowBox[{"PlotStyle", "->", 
+               RowBox[{"{", 
+                RowBox[{"Red", ",", 
+                 RowBox[{"Thickness", "[", "0.01", "]"}]}], "}"}]}], ",", 
+              RowBox[{"PlotRange", "->", "All"}]}], "]"}], ",", 
+            RowBox[{"Plot", "[", 
+             RowBox[{
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{
+                 RowBox[{"getRealParts", "[", "q", "]"}], "[", 
+                 RowBox[{"[", "1", "]"}], "]"}], ",", 
+                RowBox[{
+                 RowBox[{"getRealParts", "[", "q", "]"}], "[", 
+                 RowBox[{"[", "2", "]"}], "]"}]}], "}"}], ",", 
+              RowBox[{"{", 
+               RowBox[{"q", ",", "0.5", ",", "5"}], "}"}], ",", 
+              RowBox[{"PlotStyle", "->", 
+               RowBox[{"{", 
+                RowBox[{"Blue", ",", 
+                 RowBox[{"Directive", "[", 
+                  RowBox[{"Green", ",", "Dashed"}], "]"}]}], "}"}]}]}], "]"}],
+             ",", 
+            RowBox[{"Graphics", "[", 
+             RowBox[{"{", 
+              RowBox[{"Black", ",", 
+               RowBox[{"Line", "[", 
+                RowBox[{"{", 
+                 RowBox[{
+                  RowBox[{"{", 
+                   RowBox[{"currentQ", ",", 
+                    RowBox[{"-", "5"}]}], "}"}], ",", 
+                  RowBox[{"{", 
+                   RowBox[{"currentQ", ",", "5"}], "}"}]}], "}"}], "]"}], ",", 
+               RowBox[{"(*", 
+                RowBox[{
+                "\:9ed1\:8272\:7ad6\:7ebf\:6807\:8bb0\:5f53\:524d", " ", 
+                 "Q"}], "*)"}], 
+               RowBox[{"Text", "[", 
+                RowBox[{
+                 RowBox[{"Style", "[", 
+                  RowBox[{"\"\<Current Q\>\"", ",", "Black", ",", "10", ",", 
+                   RowBox[{"Background", "->", "White"}]}], "]"}], ",", 
+                 RowBox[{"{", 
+                  RowBox[{"currentQ", ",", 
+                   RowBox[{"-", "1"}]}], "}"}]}], "]"}]}], "}"}], "]"}], ",", 
+            RowBox[{"PlotLabel", "->", 
+             RowBox[{"Style", "[", 
+              
+              RowBox[{"\"\<1. Bifurcation Analysis\\n(Red line > 0 means \
+Unstable)\>\"", ",", "Bold", ",", "12"}], "]"}]}], ",", 
+            RowBox[{"AxesLabel", "->", 
+             RowBox[{"{", 
+              RowBox[{"\"\<Q\>\"", ",", "\"\<Re(\[Lambda])\>\""}], "}"}]}], ",", 
+            RowBox[{"ImageSize", "->", "350"}], ",", 
+            RowBox[{"GridLines", "->", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"{", "qcritVal", "}"}], ",", 
+               RowBox[{"{", "0", "}"}]}], "}"}]}], ",", 
+            RowBox[{"GridLinesStyle", "->", "Dashed"}]}], "]"}], ",", 
+          RowBox[{"(*", 
+           RowBox[{"\:53f3\:56fe", "\:ff1a", 
+            RowBox[{"3", "D", " ", "\:62d3\:6251\:76f8\:53d8", " ", 
+             RowBox[{"(", "\:770b\:5d29\:6e83\:65b9\:5f0f", ")"}]}]}], "*)"}], 
+          RowBox[{"Show", "[", 
+           RowBox[{"(*", "\:7ed8\:5236\:8f68\:8ff9", "*)"}], 
+           RowBox[{
+            RowBox[{"ParametricPlot3D", "[", 
+             RowBox[{
+              RowBox[{"Evaluate", "[", 
+               RowBox[{
+                RowBox[{"{", 
+                 RowBox[{
+                  RowBox[{"h", "[", "t", "]"}], ",", 
+                  RowBox[{"z", "[", "t", "]"}], ",", 
+                  RowBox[{"d", "[", "t", "]"}]}], "}"}], "/.", " ", 
+                RowBox[{"First", "[", "sol", "]"}]}], "]"}], ",", 
+              RowBox[{"{", 
+               RowBox[{"t", ",", "0", ",", "100"}], "}"}], ",", 
+              RowBox[{"ColorFunction", "->", 
+               RowBox[{"(", 
+                RowBox[{
+                 RowBox[{"Blend", "[", 
+                  RowBox[{
+                   RowBox[{"{", 
+                    RowBox[{"Blue", ",", "Red"}], "}"}], ",", "#4"}], "]"}], 
+                 "&"}], ")"}]}], ",", 
+              RowBox[{"(*", 
+               RowBox[{
+               "\:84dd\:8272\:662f\:8d77\:70b9", "\:ff0c", 
+                "\:7ea2\:8272\:662f\:7ec8\:70b9"}], "*)"}], 
+              RowBox[{"PlotStyle", "->", 
+               RowBox[{"Thickness", "[", "0.015", "]"}]}], ",", 
+              RowBox[{"(*", "\:52a0\:7c97\:7ebf\:6761", "*)"}], 
+              RowBox[{"PlotRange", "->", 
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"{", 
+                  RowBox[{"0", ",", "5"}], "}"}], ",", 
+                 RowBox[{"{", 
+                  RowBox[{"0", ",", "10"}], "}"}], ",", 
+                 RowBox[{"{", 
+                  RowBox[{"0", ",", "5"}], "}"}]}], "}"}]}]}], " ", 
+             RowBox[{"(*", 
+              RowBox[{
+              "\:5f3a\:5236\:9501\:5b9a\:89c6\:91ce", "\:ff0c", 
+               "\:9632\:6b62\:98de\:51fa\:5c4f\:5e55"}], "*)"}], "]"}], ",", 
+            RowBox[{"(*", 
+             RowBox[{"\:6807\:8bb0\:5e73\:8861\:70b9", " ", 
+              RowBox[{"(", "\:9ed1\:7403", ")"}]}], "*)"}], 
+            RowBox[{"Graphics3D", "[", 
+             RowBox[{"{", 
+              RowBox[{"Black", ",", 
+               RowBox[{"PointSize", "[", "0.04", "]"}], ",", 
+               RowBox[{"Point", "[", 
+                RowBox[{"{", 
+                 RowBox[{"fpH", ",", "fpZ", ",", "fpD"}], "}"}], "]"}]}], 
+              "}"}], "]"}], ",", 
+            RowBox[{"(*", "\:88c5\:9970", "*)"}], 
+            RowBox[{"AxesLabel", "->", 
+             RowBox[{"{", 
+              RowBox[{"\"\<H\>\"", ",", "\"\<Z\>\"", ",", "\"\<D\>\""}], 
+              "}"}]}], ",", 
+            RowBox[{"BoxRatios", "->", 
+             RowBox[{"{", 
+              RowBox[{"1", ",", "1", ",", "1"}], "}"}]}], ",", 
+            RowBox[{"PlotLabel", "->", 
+             RowBox[{"Style", "[", 
+              RowBox[{
+               RowBox[{"If", "[", 
+                RowBox[{
+                 RowBox[{"currentQ", "<", "qcritVal"}], 
+                 ",", "\"\<2. Topology: Direct Crash\\n(Straight line away \
+from black dot)\>\"", 
+                 ",", "\"\<2. Topology: Spiraling Crash\\n(Expanding circles \
+away from black dot)\>\""}], "]"}], ",", "Bold", ",", "12", ",", 
+               RowBox[{"If", "[", 
+                RowBox[{
+                 RowBox[{"currentQ", "<", "qcritVal"}], ",", "Blue", ",", 
+                 "Purple"}], "]"}]}], "]"}]}], ",", 
+            RowBox[{"ImageSize", "->", "350"}], ",", 
+            RowBox[{"ViewPoint", "->", 
+             RowBox[{"{", 
+              RowBox[{"2.4", ",", "1.3", ",", "1.0"}], "}"}]}]}], " ", 
+           RowBox[{"(*", "\:6700\:4f73\:89c2\:6d4b\:89c6\:89d2", "*)"}], 
+           "]"}]}], "}"}], "}"}], "]"}]}], ",", 
+     RowBox[{"(*", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}], "*)"}], 
+     RowBox[{"(*", "\:63a7\:5236\:53c2\:6570", "*)"}], 
+     RowBox[{"(*", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}], "*)"}], 
+     RowBox[{"Style", "[", 
+      RowBox[{"\"\<Drag Q to see Phase Change\>\"", ",", "Bold", ",", "Red", ",",
+        "12"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"currentQ", ",", "3.5", ",", "\"\<Kill Efficiency (Q)\>\""}], 
+        "}"}], ",", "0.5", ",", "5", ",", "0.1", ",", 
+       RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}]}], 
+    "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.974024542519905*^9, 3.974024542519905*^9}, {
+  3.9742838872195225`*^9, 
+  3.9742838947200737`*^9}},ExpressionUUID->"b8283c56-4f75-0c4b-8a8d-\
+adbe0d17ad8b"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`currentQ$$ = 2.4000000000000004`, 
+    Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"\:65e0\:6807\:9898\"", Typeset`specs$$ = {{
+      Hold[
+       Style["Drag Q to see Phase Change", Bold, 
+        RGBColor[1, 0, 0], 12]], Manipulate`Dump`ThisIsNotAControl, 
+      ControlType -> None}, {{
+       Hold[$CellContext`currentQ$$], 3.5, "Kill Efficiency (Q)"}, 0.5, 5, 
+      0.1, ControlType -> Manipulator}}, Typeset`size$$ = {
+    705.1999999999999, {194.46999244705898`, 200.20192604080898`}}, 
+    Typeset`update$$ = 0, Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, "Variables" :> {$CellContext`currentQ$$ = 3.5}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, 
+      "Body" :> ($CellContext`fpH = 
+        1; $CellContext`fpD = $CellContext`Rval/$CellContext`currentQ$$; \
+$CellContext`fpZ = $CellContext`Sval $CellContext`fpD; $CellContext`qcritVal = 
+        ReplaceAll[$CellContext`q, 
+          FindRoot[Part[
+             $CellContext`getRealParts[$CellContext`q], 1] == Part[
+             $CellContext`getRealParts[$CellContext`q], 2], {$CellContext`q, 
+            1.}]]; $CellContext`h0 = $CellContext`fpH + 
+         0.05; $CellContext`z0 = $CellContext`fpZ; $CellContext`d0 = \
+$CellContext`fpD; $CellContext`sol = 
+        NDSolve[{
+          Derivative[
+            1][$CellContext`h][$CellContext`t] == \
+$CellContext`h[$CellContext`t] ($CellContext`Sval \
+$CellContext`d[$CellContext`t] - $CellContext`z[$CellContext`t]), 
+           Derivative[
+            1][$CellContext`z][$CellContext`t] == \
+$CellContext`z[$CellContext`t] ($CellContext`Rval \
+$CellContext`h[$CellContext`t] - $CellContext`currentQ$$ \
+$CellContext`d[$CellContext`t]), 
+           Derivative[
+            1][$CellContext`d][$CellContext`t] == \
+$CellContext`d[$CellContext`t] ($CellContext`h[$CellContext`t] - 
+             1), $CellContext`h[0] == $CellContext`h0, $CellContext`z[
+            0] == $CellContext`z0, $CellContext`d[0] == $CellContext`d0, 
+           WhenEvent[
+            Or[Abs[
+               $CellContext`h[$CellContext`t]] > 15, Abs[
+               $CellContext`z[$CellContext`t]] > 15, Abs[
+               $CellContext`d[$CellContext`t]] > 15], 
+            "StopIntegration"]}, {$CellContext`h, $CellContext`z, \
+$CellContext`d}, {$CellContext`t, 0, 100}]; Grid[{{
+           Show[
+            Plot[
+             Part[
+              $CellContext`getRealParts[$CellContext`q], 3], {$CellContext`q, 
+              0.5, 5}, PlotStyle -> {Red, 
+               Thickness[0.01]}, PlotRange -> All], 
+            Plot[{
+              Part[
+               $CellContext`getRealParts[$CellContext`q], 1], 
+              Part[
+               $CellContext`getRealParts[$CellContext`q], 
+               2]}, {$CellContext`q, 0.5, 5}, PlotStyle -> {Blue, 
+               Directive[Green, Dashed]}], 
+            Graphics[{Black, 
+              
+              Line[{{$CellContext`currentQ$$, -5}, {$CellContext`currentQ$$, 
+                 5}}], 
+              Text[
+               Style[
+               "Current Q", Black, 10, Background -> 
+                White], {$CellContext`currentQ$$, -1}]}], PlotLabel -> 
+            Style["1. Bifurcation Analysis\n(Red line > 0 means Unstable)", 
+              Bold, 12], AxesLabel -> {"Q", "Re(\[Lambda])"}, ImageSize -> 
+            350, GridLines -> {{$CellContext`qcritVal}, {0}}, GridLinesStyle -> 
+            Dashed], 
+           Show[
+            ParametricPlot3D[
+             Evaluate[
+              ReplaceAll[{
+                $CellContext`h[$CellContext`t], 
+                $CellContext`z[$CellContext`t], 
+                $CellContext`d[$CellContext`t]}, 
+               First[$CellContext`sol]]], {$CellContext`t, 0, 100}, 
+             ColorFunction -> (Blend[{Blue, Red}, #4]& ), PlotStyle -> 
+             Thickness[0.015], PlotRange -> {{0, 5}, {0, 10}, {0, 5}}], 
+            Graphics3D[{Black, 
+              PointSize[0.04], 
+              Point[{$CellContext`fpH, $CellContext`fpZ, $CellContext`fpD}]}],
+             AxesLabel -> {"H", "Z", "D"}, BoxRatios -> {1, 1, 1}, PlotLabel -> 
+            Style[
+              
+              If[$CellContext`currentQ$$ < $CellContext`qcritVal, 
+               "2. Topology: Direct Crash\n(Straight line away from black \
+dot)", "2. Topology: Spiraling Crash\n(Expanding circles away from black \
+dot)"], Bold, 12, 
+              
+              If[$CellContext`currentQ$$ < $CellContext`qcritVal, Blue, 
+               Purple]], ImageSize -> 350, ViewPoint -> {2.4, 1.3, 1.}]}}]), 
+      "Specifications" :> {
+        Style["Drag Q to see Phase Change", Bold, 
+         RGBColor[1, 0, 0], 
+         12], {{$CellContext`currentQ$$, 3.5, "Kill Efficiency (Q)"}, 0.5, 5, 
+         0.1, Appearance -> "Labeled"}}, "Options" :> {}, 
+      "DefaultOptions" :> {}],
+     ImageSizeCache->{747.7999999999998, {244.981418228309, 250.713351822059}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.97402454347707*^9},
+ CellLabel->"Out[19]=",ExpressionUUID->"6ded2cee-8e59-4944-b29c-a51247a211f4"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "FindRoot", "cvmit", 
+   "\"\:65e0\:6cd5\:5728 \\!\\(\\*RowBox[{\\\"100\\\"}]\\) \:6b21\:8fed\:4ee3\
+\:4e2d\:6536\:655b\:5230\:8981\:6c42\:7684\:51c6\:786e\:5ea6\:6216\:8005\:7cbe\
+\:5ea6.\"", 2, 20, 151, 19400952263446104938, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{3.9740245438374615`*^9},
+ CellLabel->"",ExpressionUUID->"fac941b6-966d-724f-8f7d-42ed0d0323be"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "FindRoot", "cvmit", 
+   "\"\:65e0\:6cd5\:5728 \\!\\(\\*RowBox[{\\\"100\\\"}]\\) \:6b21\:8fed\:4ee3\
+\:4e2d\:6536\:655b\:5230\:8981\:6c42\:7684\:51c6\:786e\:5ea6\:6216\:8005\:7cbe\
+\:5ea6.\"", 2, 20, 168, 19400952263446104938, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{3.9740245518636265`*^9},
+ CellLabel->"",ExpressionUUID->"8243e317-e065-e945-adb6-e85869317b63"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "FindRoot", "cvmit", 
+   "\"\:65e0\:6cd5\:5728 \\!\\(\\*RowBox[{\\\"100\\\"}]\\) \:6b21\:8fed\:4ee3\
+\:4e2d\:6536\:655b\:5230\:8981\:6c42\:7684\:51c6\:786e\:5ea6\:6216\:8005\:7cbe\
+\:5ea6.\"", 2, 20, 185, 19400952263446104938, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{3.9740245689953976`*^9},
+ CellLabel->"",ExpressionUUID->"2742570e-02dd-664f-8147-8e0051a0201c"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "FindRoot", "cvmit", 
+   "\"\:65e0\:6cd5\:5728 \\!\\(\\*RowBox[{\\\"100\\\"}]\\) \:6b21\:8fed\:4ee3\
+\:4e2d\:6536\:655b\:5230\:8981\:6c42\:7684\:51c6\:786e\:5ea6\:6216\:8005\:7cbe\
+\:5ea6.\"", 2, 20, 196, 19400952263446104938, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{3.9740245780385666`*^9},
+ CellLabel->"",ExpressionUUID->"fa1eea02-356f-f44b-86aa-ef09be57d605"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "FindRoot", "cvmit", 
+   "\"\:65e0\:6cd5\:5728 \\!\\(\\*RowBox[{\\\"100\\\"}]\\) \:6b21\:8fed\:4ee3\
+\:4e2d\:6536\:655b\:5230\:8981\:6c42\:7684\:51c6\:786e\:5ea6\:6216\:8005\:7cbe\
+\:5ea6.\"", 2, 10, 4, 19402661314124487070, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{3.974283887302849*^9},
+ CellLabel->"",ExpressionUUID->"77c177cf-836e-c748-a81a-2609d6299a81"]
+}, Open  ]]
+},
+WindowSize->{1269, 726.5},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (2025\:5e747\:67088\
+\:65e5)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"17dc6624-a421-3945-b99a-b9b67096a96e"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 81, 0, 28, "Input",ExpressionUUID->"90f6a52c-6e9e-694f-b290-0f1103148553"],
+Cell[CellGroupData[{
+Cell[660, 24, 15864, 408, 921, "Input",ExpressionUUID->"b8283c56-4f75-0c4b-8a8d-adbe0d17ad8b"],
+Cell[16527, 434, 6004, 123, 512, "Output",ExpressionUUID->"6ded2cee-8e59-4944-b29c-a51247a211f4"],
+Cell[22534, 559, 436, 9, 26, "Message",ExpressionUUID->"fac941b6-966d-724f-8f7d-42ed0d0323be"],
+Cell[22973, 570, 436, 9, 26, "Message",ExpressionUUID->"8243e317-e065-e945-adb6-e85869317b63"],
+Cell[23412, 581, 436, 9, 26, "Message",ExpressionUUID->"2742570e-02dd-664f-8147-8e0051a0201c"],
+Cell[23851, 592, 436, 9, 26, "Message",ExpressionUUID->"fa1eea02-356f-f44b-86aa-ef09be57d605"],
+Cell[24290, 603, 432, 9, 26, "Message",ExpressionUUID->"77c177cf-836e-c748-a81a-2609d6299a81"]
+}, Open  ]]
+}
+]
+*)
+
